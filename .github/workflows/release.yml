@@ -1,0 +1,141 @@
+name: Release
+
+# Builds the AIMARK desktop client from the private internal source repo
+# (cloned with INTERNAL_REPO_TOKEN) and attaches the Windows installer and
+# zip to a GitHub Release on this public repo. Only packaged binaries and
+# checksums ever land in the release — no source.
+#
+# Security discipline (mirrors AIGATE/.github/workflows/release.yml):
+# - No caches; artifacts contain packaged binaries only — never source.
+# - Triggers: tag push (v*) and manual dispatch — fork PRs get no secrets.
+# - INTERNAL_REPO_TOKEN is a fine-grained PAT limited to the internal repo
+#   (AIMarker), Contents: read-only.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Clone internal source
+        env:
+          INTERNAL_REPO_TOKEN: ${{ secrets.INTERNAL_REPO_TOKEN }}
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          git clone --depth 1 \
+            "https://x-access-token:${INTERNAL_REPO_TOKEN}@github.com/${GITHUB_REPOSITORY_OWNER}/AIMarker.git" \
+            internal
+          git -C internal rev-parse --short HEAD | tee internal-commit.txt
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Test
+        run: (cd internal && cargo test --release --workspace)
+
+      - name: Build
+        run: (cd internal && cargo build --release -p aimark-app)
+
+      - name: Package zip
+        run: |
+          VERSION="$(grep -m1 -E '^version *= *"' internal/Cargo.toml | sed -E 's/^version *= *"([^"]+)".*/\1/')"
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+          PKG="aimark-${VERSION}-x86_64-pc-windows-msvc"
+          DIST="dist/${PKG}"
+          mkdir -p "$DIST"
+          cp internal/target/release/aimark.exe "$DIST/"
+          cp internal/README.md internal/LICENSE "$DIST/" 2>/dev/null || true
+          cp internal-commit.txt "$DIST/"
+          (cd dist && tar -a -cf "${PKG}.zip" "${PKG}")
+          ls -l dist/
+
+      - name: Build MSI
+        run: |
+          # WiX v7 gates usage behind the OSMF EULA (paid maintenance for
+          # commercial use) — pin the last pre-OSMF major (6.x); the v4
+          # authoring schema below is compatible.
+          dotnet tool install --global wix --version 6.0.2
+          wix build -arch x64 \
+            -d "Version=${VERSION}" \
+            -d "BinDir=dist/aimark-${VERSION}-x86_64-pc-windows-msvc" \
+            -out "dist/aimark-${VERSION}-x86_64-windows.msi" \
+            internal/installer/aimark.wxs
+          ls -l dist/*.msi
+
+      - name: Silent-install smoke test (msiexec /qn)
+        run: |
+          MSI="dist/aimark-${VERSION}-x86_64-windows.msi"
+          msiexec //qn //i "$(cygpath -w "$PWD/$MSI")" //norestart
+          ls -l "/c/Program Files/AIMARK/bin/aimark.exe"
+          "/c/Program Files/AIMARK/bin/aimark.exe" --version
+          REG=$(reg query "HKLM\\Software\\Classes\\.png\\shell\\AIMARK\\command" //ve)
+          echo "${REG}"
+          echo "${REG}" | grep -q "mark"
+          msiexec //qn //x "$(cygpath -w "$PWD/$MSI")" //norestart
+          ! reg query "HKLM\\Software\\Classes\\.png\\shell\\AIMARK" >/dev/null 2>&1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Checksums
+        run: |
+          (cd dist && sha256sum *.zip *.msi > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+
+      - name: Resolve release tag
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "TAG=${{ github.ref_name }}" >> "$GITHUB_ENV"
+          else
+            VERSION="$(ls dist | grep -oE '^aimark-[0-9]+\.[0-9]+\.[0-9]+' | head -1 | sed 's/^aimark-//')"
+            echo "TAG=v${VERSION}" >> "$GITHUB_ENV"
+          fi
+
+      - name: Publish release
+        run: |
+          COMMIT="$(cat dist/*/internal-commit.txt | head -1)"
+          {
+            echo "AIMARK ${TAG}"
+            echo
+            echo "Built from internal source commit \`${COMMIT}\`."
+            echo
+            echo "Assets:"
+            for f in dist/*.zip dist/*.msi; do
+              echo "- \`${f#dist/}\`"
+            done
+            echo
+            echo "The MSI installs to \`Program Files\\AIMARK\\bin\` and registers the Explorer right-click verb「標記為機密文件」on \`.png\` (removed on uninstall)."
+            echo
+            echo "Verify downloads against \`SHA256SUMS.txt\`."
+          } > notes.md
+          ASSETS=(dist/*.zip dist/*.msi dist/SHA256SUMS.txt)
+          if gh release view "${TAG}" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${ASSETS[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "${TAG}" "${ASSETS[@]}" --repo "$GITHUB_REPOSITORY" --title "AIMARK ${TAG}" --notes-file notes.md
+          fi
