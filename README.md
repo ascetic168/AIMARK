@@ -28,7 +28,9 @@ AIMARK is a thin client for your company's AIGATE gateway (internal deployment):
 
 ## Availability
 
-Prebuilt installers for Windows (MSI, GPO/Intune-ready silent deployment) and additional platforms are published on the [Releases](https://github.com/ascetic168/AIMARK/releases) page, each accompanied by `SHA256SUMS.txt`. Platform set and system requirements will be finalized with the first release.
+Prebuilt Windows packages — an MSI installer (GPO/Intune-ready silent deployment) and a portable zip — are published on the [Releases](https://github.com/ascetic168/AIMARK/releases) page, each accompanied by `SHA256SUMS.txt`.
+
+AIMARK v1 targets **Windows 10/11 (x64)**, matching GPO/Intune-managed fleets. Support for additional platforms (macOS, Linux) is under evaluation for future releases; the underlying watermark codec itself is platform-independent.
 
 ## License
 
