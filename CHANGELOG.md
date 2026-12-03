@@ -23,3 +23,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   images, plain text, source code and Office documents; confidential
   folders with automatic marking of new files; re-checking of edited
   and hand-marked files so their marking stays complete.
+- PDF support: marking, confidential-folder watching and the
+  right-click verb cover `.pdf`; copied text from marked PDFs is
+  intercepted at the gateway; release smoke test spot-checks the
+  `.pdf` verb.
+- PDF marking upgraded to zero visible traces: the per-page marker is
+  now an invisible zero-width text layer (Type3 blank glyphs with a
+  ToUnicode CMap mapping the four watermark codepoints) — copied text
+  from marked PDFs still carries the evidence, with nothing visible in
+  the copy. The earlier visible tag remains recognized for files
+  marked by previous versions.
