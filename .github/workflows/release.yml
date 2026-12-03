@@ -79,11 +79,16 @@ jobs:
           msiexec //qn //i "$(cygpath -w "$PWD/$MSI")" //norestart
           ls -l "/c/Program Files/AIMARK/bin/aimark.exe"
           "/c/Program Files/AIMARK/bin/aimark.exe" --version
-          REG=$(reg query "HKLM\\Software\\Classes\\.png\\shell\\AIMARK\\command" //ve)
-          echo "${REG}"
-          echo "${REG}" | grep -q "mark"
+          REG=$(reg query "HKLM\\Software\\Classes\\SystemFileAssociations\\.png\\shell\\AIMARK\\command" //ve)
+          echo "${REG}"; echo "${REG}" | grep -q "mark"
+          REGPY=$(reg query "HKLM\\Software\\Classes\\SystemFileAssociations\\.py\\shell\\AIMARK\\command" //ve)
+          echo "${REGPY}"; echo "${REGPY}" | grep -q "mark"
+          REGDIR=$(reg query "HKLM\\Software\\Classes\\Directory\\shell\\AIMARKConf\\command" //ve)
+          echo "${REGDIR}"; echo "${REGDIR}" | grep -q "conf"
           msiexec //qn //x "$(cygpath -w "$PWD/$MSI")" //norestart
-          ! reg query "HKLM\\Software\\Classes\\.png\\shell\\AIMARK" >/dev/null 2>&1
+          ! reg query "HKLM\\Software\\Classes\\SystemFileAssociations\\.png\\shell\\AIMARK" >/dev/null 2>&1
+          ! reg query "HKLM\\Software\\Classes\\SystemFileAssociations\\.py\\shell\\AIMARK" >/dev/null 2>&1
+          ! reg query "HKLM\\Software\\Classes\\Directory\\shell\\AIMARKConf" >/dev/null 2>&1
 
       - uses: actions/upload-artifact@v4
         with:
@@ -129,7 +134,7 @@ jobs:
               echo "- \`${f#dist/}\`"
             done
             echo
-            echo "The MSI installs to \`Program Files\\AIMARK\\bin\` and registers the Explorer right-click verb「標記為機密文件」on \`.png\` (removed on uninstall)."
+            echo "The MSI installs to \`Program Files\\AIMARK\\bin\` and registers the Explorer right-click verb「標記為機密文件」on every supported file type (PNG, plain text, source code, Office documents) plus「設為機密檔案目錄」on folders (all removed on uninstall)."
             echo
             echo "Verify downloads against \`SHA256SUMS.txt\`."
           } > notes.md

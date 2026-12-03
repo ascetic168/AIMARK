@@ -8,7 +8,8 @@
 
 Your confidential documents are only protected if they are marked. Until now, marking was a central team's job — slow, and it covered a fraction of the documents that matter. AIMARK puts marking on every employee's desktop:
 
-- 🔏 **Mark it yourself, keep working.** Select a file, one click, and your confidential document carries the invisible, attributable signature issued by your company's AIGATE gateway — identifying the document and its intended recipient wherever a copy ends up.
+- 🔏 **Mark it yourself, keep working.** Right-click a file, one click, and your confidential document carries the invisible, attributable signature issued by your company's AIGATE gateway — identifying the document and its intended recipient wherever a copy ends up. Supported types: images (PNG), plain text, source code and scripts, and Office documents (Word/Excel/PowerPoint).
+- 📁 **Mark the whole folder, keep it marked.** Designate confidential folders — every supported file in them is marked automatically, new files are picked up as they appear, and edited files are re-checked so their marking stays complete as the content grows. Files you marked by hand anywhere on disk are kept under the same watch.
 - 🗑️ **The original does not survive.** AIMARK replaces your file with the marked confidential version, so unmarked copies of confidential material don't linger on disk.
 - 🛡️ **It feeds the checkpoint.** Marked content is what the AIGATE gateway intercepts: a simple copy-paste of your marked document cannot pass through the gateway to an external cloud — the attempt is blocked and your security team is notified.
 - 🔑 **Nothing to protect on your machine.** AIMARK holds no secrets: the gateway performs the marking server-side, and every marking is recorded — who issued which copy of which document, and when.
