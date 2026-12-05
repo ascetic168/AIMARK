@@ -11,6 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Trilingual project page: language switchers on the README, with full
+  Traditional Chinese (`README.zh-TW.md`) and Simplified Chinese
+  (`README.zh-CN.md`) counterparts of the product overview.
 - Public project page with product overview, positioning within the
   AIGATE family, and licensing. Release pipeline and platform
   availability follow the first internal build.

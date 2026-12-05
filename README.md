@@ -2,6 +2,8 @@
 
 ![Release](https://img.shields.io/github/v/release/ascetic168/AIMARK)
 
+**English** · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md)
+
 **The desktop companion of AIGATE — turn your own confidential documents into traceable ones, yourself, in one click.**
 
 ## Why AIMARK
