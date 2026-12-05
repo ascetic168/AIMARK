@@ -29,6 +29,8 @@ graph LR
 
 AIMARK 是公司 AIGATE 閘道（內部部署）的精簡用戶端：它看不到標記金鑰，也無法自行產生標記。閘道連不上時，標記就會直接失敗——設計如此：已標記的文件只會出自受稽核的閘道。
 
+完整使用指南見 [docs/](docs/zh-TW/getting-started.md)：**[開始使用](docs/zh-TW/getting-started.md)** · **[標記檔案](docs/zh-TW/marking-files.md)** · **[機密檔案目錄](docs/zh-TW/confidential-folders.md)** · **[疑難排解](docs/zh-TW/troubleshooting.md)**。
+
 ## 可取得的平台
 
 預建的 Windows 套件——MSI 安裝程式（支援 GPO/Intune 靜默部署）與可攜式 zip——發佈於 [Releases](https://github.com/ascetic168/AIMARK/releases) 頁面，每個都附 `SHA256SUMS.txt`。

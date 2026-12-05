@@ -29,6 +29,8 @@ graph LR
 
 AIMARK 是公司 AIGATE 网关（内部部署）的瘦客户端：它看不到标记密钥，也无法自行产生标记。网关连不上时，标记就会直接失败——设计如此：已标记的文档只会出自受审计的网关。
 
+完整使用指南见 [docs/](docs/zh-CN/getting-started.md)：**[开始使用](docs/zh-CN/getting-started.md)** · **[标记文件](docs/zh-CN/marking-files.md)** · **[机密文件夹](docs/zh-CN/confidential-folders.md)** · **[疑难排解](docs/zh-CN/troubleshooting.md)**。
+
 ## 获取方式
 
 预编译的 Windows 包——MSI 安装包（支持 GPO/Intune 静默部署）与便携版 zip——发布于 [Releases](https://github.com/ascetic168/AIMARK/releases) 页面，每个都附 `SHA256SUMS.txt`。

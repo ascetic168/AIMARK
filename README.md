@@ -29,6 +29,8 @@ graph LR
 
 AIMARK is a thin client for your company's AIGATE gateway (internal deployment): it never sees marking keys and cannot produce markings on its own. If the gateway is unreachable, marking simply fails — by design, marked documents only ever come from the audited gateway.
 
+Full usage guides live in [docs/](docs/getting-started.md): **[Getting started](docs/getting-started.md)** · **[Marking files](docs/marking-files.md)** · **[Confidential folders](docs/confidential-folders.md)** · **[Troubleshooting](docs/troubleshooting.md)**.
+
 ## Availability
 
 Prebuilt Windows packages — an MSI installer (GPO/Intune-ready silent deployment) and a portable zip — are published on the [Releases](https://github.com/ascetic168/AIMARK/releases) page, each accompanied by `SHA256SUMS.txt`.

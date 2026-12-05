@@ -30,9 +30,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   right-click verb cover `.pdf`; copied text from marked PDFs is
   intercepted at the gateway; release smoke test spot-checks the
   `.pdf` verb.
-- PDF marking upgraded to zero visible traces: the per-page marker is
-  now an invisible zero-width text layer (Type3 blank glyphs with a
-  ToUnicode CMap mapping the four watermark codepoints) — copied text
-  from marked PDFs still carries the evidence, with nothing visible in
-  the copy. The earlier visible tag remains recognized for files
-  marked by previous versions.
+- PDF marking upgraded to zero visible traces: copying text out of a
+  marked PDF still carries the evidence, with no visible trace of the
+  marking in the copy. PDFs marked by previous versions remain fully
+  recognized and are re-marked in place.
+- Usage documentation set under `docs/` — getting started, marking
+  files, confidential folders, troubleshooting — in English,
+  Traditional Chinese (`docs/zh-TW/`) and Simplified Chinese
+  (`docs/zh-CN/`), with language switchers on every page and on all
+  three READMEs.
+
+### Changed
+
+- Public materials describe observable behavior only: marking
+  mechanism details are no longer disclosed in this document,
+  consistent with the product documentation.
