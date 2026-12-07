@@ -10,15 +10,18 @@ Mark a single file when you want it traceable from now on. Marking is performed 
 | PDF | `.pdf` |
 | Office documents | `.docx` `.docm` `.xlsx` `.xlsm` `.pptx` `.pptm` |
 | Plain text | `.txt` `.md` `.log` |
+| CSV / TSV data files | `.csv` `.tsv` |
 | Source / scripts / config | about 50 extensions — e.g. `.py` `.js` `.ts` `.jsx` `.tsx` `.java` `.kt` `.rs` `.go` `.c` `.cpp` `.h` `.cs` `.php` `.rb` `.sh` `.bash` `.zsh` `.ps1` `.sql` `.yaml` `.yml` `.toml` … |
 
 Files of other types are not offered the marking entry. A few limits apply:
 
 - Files up to **32 MB**.
 - PNG images at least **28×28 pixels**.
-- Text and source files must be **UTF-8** (other encodings, e.g. legacy Big5 text, are refused locally before upload).
+- Text, source and CSV files are accepted in **UTF-8, Big5 (cp950), GBK or GB18030**. Files in a legacy encoding are strictly transcoded to UTF-8 by the gateway when marked — the file that replaces your original is always UTF-8 (transcoded CSVs gain a UTF-8 BOM so Excel displays Chinese correctly). The response discloses the source encoding.
 - **Encrypted or password-protected PDFs** are refused — decrypt first (see [Troubleshooting](troubleshooting.md)).
 - **IRM-protected files** are refused — decrypt from protection, mark, place back under protection.
+
+In CSV files the watermark never touches your data integrity: clusters embed only inside text cell values — the first column of every row, empty cells and numeric/date/currency-style fields are never touched, and column count, delimiters, line endings and quoting are preserved.
 
 ## Mark from Explorer
 

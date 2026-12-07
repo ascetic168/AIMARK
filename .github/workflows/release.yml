@@ -137,7 +137,7 @@ jobs:
               echo "- \`${f#dist/}\`"
             done
             echo
-            echo "The MSI installs to \`Program Files\\AIMARK\\bin\` and registers the Explorer right-click verb「標記為機密文件」on every supported file type (PNG, plain text, source code, Office documents) plus「設為機密檔案目錄」on folders (all removed on uninstall)."
+            echo "The MSI installs to \`Program Files\\AIMARK\\bin\` and registers the Explorer right-click verb「標記為機密文件」on every supported file type (PNG, plain text, CSV/TSV, source code, Office documents) plus「設為機密檔案目錄」on folders (all removed on uninstall)."
             echo
             echo "Verify downloads against \`SHA256SUMS.txt\`."
           } > notes.md
